@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Theme Switcher</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 class="brand">Rikkei Tech Hub</h1>
+        <button id="theme-toggle" class="toggle-btn">
+          <span class="icon">🌙</span>
+        </button>
+      </header>
+
+      <article class="post">
+        <h2 class="post-title">
+          AI đang thay đổi ngành công nghệ Việt Nam như thế nào?
+        </h2>
+
+        <div class="post-image-container">
+          <img
+            src="https://cdn11.dienmaycholon.vn/filewebdmclnew/public/userupload/files/news/di-dong/ai-la-gi-cong-dung-cua-ai.jpg"
+            alt="Minh họa AI"
+            class="post-image"
+          />
+        </div>
+
+        <div class="post-content">
+          <p>
+            Trong những năm gần đây, trí tuệ nhân tạo (AI) đã không còn là khái
+            niệm xa vời. Tại Việt Nam, hàng loạt startup và doanh nghiệp lớn đã
+            bắt đầu tích hợp AI vào sản phẩm và quy trình vận hành.
+          </p>
+          <p>
+            Từ trợ lý ảo, phân tích dữ liệu kinh doanh, nhận diện hình ảnh, đến
+            tối ưu hóa chuỗi cung ứng - AI đang hiện diện ở hầu hết các lĩnh
+            vực. Đặc biệt, sau đại dịch, nhu cầu chuyển đổi số tăng vọt đã thúc
+            đẩy làn sóng ứng dụng AI mạnh mẽ hơn bao giờ hết.
+          </p>
+          <p>
+            Tuy nhiên, thách thức lớn nhất không phải là công nghệ, mà là con
+            người: thiếu nhân lực chất lượng cao, nhận thức về đạo đức AI còn
+            hạn chế, và nguy cơ mất việc làm ở một số ngành truyền thống.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <script>
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const themeIcon = themeToggleBtn.querySelector(".icon");
+      const body = document.body;
+
+      // --- 1. Hàm xử lý khi click nút ---
+      themeToggleBtn.addEventListener("click", () => {
+        // Toggled class 'dark-mode' trên thẻ body
+        // Nếu có rồi thì xóa, chưa có thì thêm
+        body.classList.toggle("dark-mode");
+
+        // --- 2. Thay đổi icon tương ứng ---
+        if (body.classList.contains("dark-mode")) {
+          // Nếu đang là chế độ tối -> đổi sang icon mặt trời
+          themeIcon.textContent = "☀️";
+        } else {
+          // Nếu đang là chế độ sáng -> đổi sang icon mặt trăng
+          themeIcon.textContent = "🌙";
+        }
+      });
+    </script>
+  </body>
+</html>

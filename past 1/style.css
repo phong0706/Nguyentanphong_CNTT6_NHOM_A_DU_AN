@@ -1,0 +1,106 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+  /* Hiệu ứng chuyển màu mượt mà khi đổi theme */
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* --- 2. Định nghĩa màu sắc cho CHẾ ĐỘ SÁNG (Mặc định) --- */
+body {
+  background-color: #f4f4f4; /* Màu nền ngoài */
+  color: #333; /* Màu chữ chính */
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff; /* Màu nền khối nội dung */
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.brand {
+  font-size: 1.5rem;
+  color: #000;
+}
+.post-title {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #000;
+}
+.post-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.post-content p {
+  margin-bottom: 15px;
+  color: #555;
+}
+
+/* Style cho nút bấm toggle */
+.toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.toggle-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================================
+   --- 3. Định nghĩa màu sắc cho CHẾ ĐỘ TỐI (.dark-mode) ---
+   Khi JS thêm class này vào body, các luật dưới đây sẽ áp dụng
+   ========================================================= */
+
+body.dark-mode {
+  background-color: #1a1a1a; /* Nền ngoài tối */
+  color: #e0e0e0; /* Chữ sáng */
+}
+
+body.dark-mode .container {
+  background-color: #2d2d2d;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Chỉnh lại màu chữ cho các thành phần bên trong khi ở chế độ tối */
+body.dark-mode .brand,
+body.dark-mode .post-title {
+  color: #fff;
+}
+
+body.dark-mode .post-content p {
+  color: #b0b0b0;
+}
+
+body.dark-mode .header {
+  border-bottom-color: #444;
+}
+
+body.dark-mode .toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
